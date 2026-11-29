@@ -1,5 +1,5 @@
 //Funktio päivittää tehtävälistan (task list)
-function refreshTaskList() {
+function updateTaskInformation() {
   let list = document.getElementById("tasksList");
   let text = "";
   for (let i = 0; i <tasks.length; i++) {
