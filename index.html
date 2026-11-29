@@ -5,6 +5,7 @@
     <title>Tasks</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
+
       body {
         font-family: 'Nunito', sans-serif;
         max-width: 1000px;
@@ -13,23 +14,33 @@
         background-color: #F4F1FF;
       }
 
-      h1,
+      h1 {
+        color: #FFFFFF;
+        background-color: #3B58D5;
+        padding: 40px;
+        text-align: center;
+        border-radius: 20px;
+        font-weight: 800;
+      }
+
       h2 {
-        color: #333;
+        color: #1D1B3A;
+        font-weight: 700;
       }
 
       section {
-        background: white;
-        padding: 15px;
         margin-bottom: 20px;
-        border-radius: 8px;
       }
 
       input,
       select,
       button {
-        padding: 8px;
+        padding: 20px;
         margin: 5px;
+        background-color: #FFFFFF;
+        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+        border: none;
+        border-radius: 999px;
       }
 
       button {
@@ -44,6 +55,17 @@
         min-height: 100px;
         background-color: #fafafa;
       }
+      .pill {
+        display: flex;
+        background-color: #FFFFFF;
+        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+        border-radius: 999px;
+        align-items: center;
+        gap: 10px;
+      }
+      .pill input {
+        box-shadow: none;
+      }
     </style>
   </head>
   <body>
@@ -52,9 +74,12 @@
     <!-- Lisätään tehtävä -->
     <section>
       <h2>Add a new task</h2>
-      <input type="text" id="taskName" placeholder="Insert new task" />
-      <input type="button" id="addTaskBtn" value="Add task" onclick="insertTask()" />
+      <div class="pill"> 
+        <input type="text" id="taskName" placeholder="Insert new task" />
+        <input type="button" id="addTaskBtn" value="Add task" onclick="insertTask()" />
+      </div>
     </section>
+    
 
     <!-- Näytetään tehtävälista -->
     <section>
