@@ -1,17 +1,21 @@
 //Funktio päivittää valitun tehtävän statustiedon sekä päivitysajankohdan
+function updateTaskInformation() {
+  let name = document.getElementById("updateTaskName").value.trim();
+  let newStatus = document.getElementById("newStatus").value;
+  let found = false;
 
-function updateTask() {
-    if (
-    newStatus !== "Not started" &&
-    newStatus !== "In progress" &&
-    newStatus !== "Done"
-  ) {
+  for (let i = 0; i < tasks.length; i++) {
+    if (tasks[i].name === name) {
+      tasks[i].status = newStatus;
+      tasks[i].updated = new Date();
+      found = true;
+    }
+  }
+
+  if (found === false) {
+    alert("Task not found: " + name);
     return;
   }
 
-  const now = new Date();
-  now.setSeconds(0, 0);
-
-  task.status = newStatus;
-  task.modified = now;
+  refreshTaskList();
 }
