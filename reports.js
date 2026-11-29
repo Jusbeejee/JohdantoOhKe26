@@ -5,14 +5,13 @@ function showSummary() {
   let done = 0;
 
   for (let i = 0; i < tasks.length; i++) {
-    // Hyväksyy esimerkiksi sekä "Not started" että "Not Started".
-    const status = tasks[i].status.trim().toLowerCase();
+    const status = tasks[i].status;
 
-    if (status === "not started") {
+    if (status === "Not Started") {
       notStarted++;
-    } else if (status === "in progress") {
+    } else if (status === "In Progress") {
       inProgress++;
-    } else if (status === "done") {
+    } else if (status === "Done") {
       done++;
     }
   }
