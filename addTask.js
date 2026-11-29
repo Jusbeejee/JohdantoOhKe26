@@ -1,20 +1,21 @@
 // funktio lisää tehtävä listaan
-function addTask(title) {
-  title = title.trim();
-
-  if (title === "") {
+function insertTask() {
+  let name = document.getElementById("taskName").value.trim();
+  if (name === "") {
     return;
   }
 
   const now = new Date();
   now.setSeconds(0, 0);
 
-  const task = {
-    title: title,
-    status: "Not started",
+  let task = {
+    name: name,
+    status: "Not Started",
     created: now,
-    modified: null
+    updated: null
   };
 
   tasks.push(task);
+  refreshTaskList();
+  document.getElementById("taskName").value = "" //tyhjentää kentän
 }
